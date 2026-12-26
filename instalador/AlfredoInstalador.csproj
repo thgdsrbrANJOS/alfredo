@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+
+    <AssemblyName>Instalar Alfredo</AssemblyName>
+    <RootNamespace>AlfredoInstalador</RootNamespace>
+    <ApplicationIcon>..\painel\Recursos\alfredo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Instalador do Alfredo</Product>
+    <Company>Mansão do Alfredo</Company>
+    <Description>Instala o Painel do Alfredo e o bot de música</Description>
+
+    <!-- Um exe que roda em maquina sem .NET instalado: e o ponto de um
+         instalador. Por isso self-contained, e por isso um arquivo so. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>pt-BR;en</SatelliteResourceLanguages>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- O tema e os estilos sao os mesmos do painel. Nao copiamos: linkamos,
+       para o instalador nunca ficar com uma paleta velha. -->
+  <ItemGroup>
+    <Page Include="..\painel\Temas\Escuro.xaml"  Link="Temas\Escuro.xaml" />
+    <Page Include="..\painel\Temas\Claro.xaml"   Link="Temas\Claro.xaml" />
+    <Page Include="..\painel\Temas\Estilos.xaml" Link="Temas\Estilos.xaml" />
+    <Compile Include="..\painel\Interop\JanelaModerna.cs" Link="Interop\JanelaModerna.cs" />
+    <Compile Include="..\painel\Interop\RodaDoMouse.cs" Link="Interop\RodaDoMouse.cs" />
+    <Compile Include="..\painel\Interop\Caixa.cs" Link="Interop\Caixa.cs" />
+    <Compile Include="..\painel\Servicos\Idioma.cs" Link="Servicos\Idioma.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\painel\Recursos\alfredo.ico" Link="Recursos\alfredo.ico" />
+    <Resource Include="..\painel\Recursos\alfredo.png" Link="Recursos\alfredo.png"
+              Condition="Exists('..\painel\Recursos\alfredo.png')" />
+
+    <!-- Textos legais e a carga, lidos do proprio exe em tempo de execucao. -->
+    <EmbeddedResource Include="Recursos\Termos.txt" LogicalName="Alfredo.Termos.txt" />
+    <EmbeddedResource Include="Recursos\Privacidade.txt" LogicalName="Alfredo.Privacidade.txt" />
+    <EmbeddedResource Include="Recursos\Termos.en.txt" LogicalName="Alfredo.Termos.en.txt" WithCulture="false" />
+    <EmbeddedResource Include="Recursos\Privacidade.en.txt" LogicalName="Alfredo.Privacidade.en.txt" WithCulture="false" />
+    <EmbeddedResource Include="Recursos\carga.zip" LogicalName="Alfredo.carga.zip"
+                      Condition="Exists('Recursos\carga.zip')" />
+  </ItemGroup>
+
+</Project>

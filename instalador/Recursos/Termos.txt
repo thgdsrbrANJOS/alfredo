@@ -1,0 +1,87 @@
+## Termos de uso
+
+Versão 2.0 - 8 de dezembro de 2026
+
+Leia antes de instalar. Ao marcar "Eu li e aceito", você concorda com o
+que está escrito aqui.
+
+## 1. O que é o Alfredo
+
+O Alfredo é um programa pessoal, feito para uso próprio e entre amigos.
+Ele tem duas partes: um bot que toca música em canais de voz do Discord e
+um painel do Windows que liga, desliga e comanda esse bot.
+
+O programa é distribuído sem custo e sem garantia. Não é um produto
+comercial, não tem suporte contratado e não tem prazo de atualização.
+
+## 2. Você é o dono do seu bot
+
+O instalador não cria conta nenhuma para você e não vem com um bot pronto.
+Quem cria a aplicação no Portal do Desenvolvedor do Discord é você, e o
+token dessa aplicação é seu. O programa guarda esse token na sua máquina
+para poder ligar o bot; nunca o envia para o autor nem para terceiros.
+
+Você é responsável por esse token. Quem tem o token controla o bot. Não
+compartilhe, não cole em conversas, não poste em print. Se vazar, vá ao
+Portal do Discord e gere outro - leva dez segundos e invalida o antigo.
+
+## 3. Regras de quem hospeda o conteúdo
+
+O Alfredo não hospeda música. Ele usa o yt-dlp para ler o áudio de
+serviços públicos, como o YouTube, e o repassa ao Discord.
+
+Usar o programa não te isenta das regras desses serviços nem da lei de
+direitos autorais do seu país. Em particular:
+
+- os Termos de Serviço do Discord e as Diretrizes da Comunidade continuam
+  valendo para o seu bot e para o seu servidor;
+- os Termos de Serviço do YouTube, e de qualquer outra fonte que você
+  usar, continuam valendo para você;
+- reproduzir obra protegida em público, ou para um grupo que extrapole o
+  uso pessoal, pode exigir licença. Isso é com você, não com o programa.
+
+O Spotify entra apenas como lista de nomes: o programa lê o título e o
+artista de um link público, pela página do player embutido, e procura o
+equivalente no YouTube. Nenhum áudio é baixado do Spotify, porque o áudio
+deles é criptografado e os termos deles proíbem. Ler uma página pública
+não é o mesmo que usar a API deles, e também não te isenta dos termos do
+Spotify: a responsabilidade pelo uso continua sendo sua.
+
+## 4. Sem garantia e sem responsabilidade
+
+O programa é fornecido "como está". O autor não garante que ele funcione
+sem falhas, que fique compatível com versões futuras do Discord, do
+yt-dlp ou do Windows, nem que esteja livre de erros.
+
+Na medida permitida pela lei, o autor não responde por qualquer dano
+decorrente do uso do programa, incluindo perda de dados, suspensão ou
+banimento de contas, indisponibilidade de serviço ou prejuízo indireto.
+
+## 5. O que você pode fazer com o código
+
+Você pode usar, estudar, modificar e passar adiante o programa, desde que
+mantenha este aviso e não se apresente como autor do original. Você não
+pode vender o programa como se fosse produto seu, nem usar o nome
+"Alfredo" para dar a entender que uma versão modificada tem o aval do
+autor.
+
+## 6. Programas de terceiros
+
+A instalação pode instalar, com a sua autorização na tela de opções, os
+seguintes programas de terceiros, cada um com a sua própria licença:
+
+- Node.js (OpenJS Foundation) - executa o bot;
+- yt-dlp (projeto yt-dlp, domínio público/Unlicense) - lê as fontes de áudio;
+- FFmpeg (compilação Gyan.FFmpeg, LGPL/GPL) - converte o áudio;
+- Microsoft Edge WebView2 - desenha o navegador embutido do painel.
+
+Esses programas não são do autor do Alfredo e não estão cobertos por
+estes termos. A instalação deles é feita pelo winget, o gerenciador de
+pacotes do próprio Windows, a partir dos repositórios oficiais.
+
+## 7. Encerramento
+
+Você pode parar de usar o programa a qualquer momento. O desinstalador
+remove os arquivos do programa e, se você pedir, também os seus dados
+locais. Desinstalar não apaga o seu bot no Discord: isso se faz no Portal
+do Desenvolvedor.

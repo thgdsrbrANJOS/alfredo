@@ -1,0 +1,30 @@
+# Segredos: NUNCA no git, nem no repositorio privado.
+.env
+.env.local
+*.pem
+*.dpapi
+
+# Compilacao
+bin/
+obj/
+*.user
+.vs/
+
+# Bot
+node_modules/
+*.log
+bot/.icones-versao
+
+# Instalador e publicacao (vao para o repositorio de versoes, nao para o codigo)
+*.exe
+instalador/Recursos/carga.zip
+Publicado/
+
+# Coisas soltas da raiz
+Mansão do Alfredo_*.png
+
+# Originais das artes (o que vai para o programa fica em painel/Recursos)
+Retrato Gamer Estilo Vetorial.png
+Alfredo.png
+Artes antigas/
+Retrato Alfredo.jpg

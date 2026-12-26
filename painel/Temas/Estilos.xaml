@@ -1,0 +1,1201 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Tudo aqui usa DynamicResource: é o que permite trocar de tema sem
+         reabrir a janela. -->
+
+    <FontFamily x:Key="Fonte">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="FonteTitulo">Segoe UI Variable Display, Segoe UI</FontFamily>
+    <FontFamily x:Key="FonteMono">Cascadia Mono, Consolas</FontFamily>
+
+    <!-- ===================================================== texto ===== -->
+
+    <!-- ============================================ tipografia =========
+
+         Uma escala so, e nada fora dela:
+
+           11  rotulo de secao, metadado, console
+           12  texto secundario
+           13  corpo e botoes
+           15  valor em destaque, faixa tocando
+           20  titulo
+
+         Tamanho avulso cria hierarquia que ninguem planejou: o olho sente
+         a diferenca entre 12 e 12,5 sem conseguir dizer o que mudou. -->
+
+    <Style x:Key="Titulo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="Subtitulo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoSuave}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="Rotulo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoFraco}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- Titulo de cartao, em caixa normal, no lugar do ROTULO EM CAIXA ALTA
+         que o painel usava: caixa alta em todo cartao grita, e a tela
+         inteira fica com cara de formulario. E o que o Windows 11 faz nas
+         Configuracoes: 14, seminegrito, cor do texto. -->
+    <Style x:Key="TituloCartao" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- Titulo de pagina, acima dos cartoes. -->
+    <Style x:Key="TituloPagina" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="Margin" Value="2,0,0,16" />
+    </Style>
+
+    <Style x:Key="Valor" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+    </Style>
+
+    <!-- ==================================================== cartões ===== -->
+
+    <!-- O cartao separa por fundo e por espaco, nao por moldura. Tudo
+         emoldurado do mesmo jeito achata a tela: nada parece mais
+         importante que nada. A borda ficou so onde ela faz falta, e no
+         tema claro, onde o cartao quase branco sumiria no fundo. -->
+    <Style x:Key="Cartao" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PincelCartao}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PincelBordaCartao}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="18,16" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <!-- ==================================================== botões ====== -->
+
+    <Style x:Key="BotaoBase" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="Background" Value="{DynamicResource PincelCartaoForte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PincelBorda}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="fundo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                            <Setter TargetName="fundo" Property="BorderBrush"
+                                    Value="{DynamicResource PincelBordaForte}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelPressionado}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.38" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botão principal: o de ligar/desligar -->
+    <!-- Template proprio: herdar o do BotaoBase trocava o azul pelo cinza
+         translucido do realce ao passar o mouse, e o botao principal virava
+         um bloco apagado justo quando a pessoa ia clicar nele. -->
+    <Style x:Key="BotaoDestaque" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+        <Setter Property="Background" Value="{DynamicResource PincelDestaque}" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoNoDestaque}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="20,9" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="fundo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelDestaqueHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelDestaquePressionado}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botao que parece link: "Como conseguir o token?" -->
+    <Style x:Key="BotaoLink" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource PincelDestaque}" />
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <TextBlock x:Name="texto" Text="{TemplateBinding Content}"
+                               Foreground="{TemplateBinding Foreground}" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="texto" Property="TextDecorations" Value="Underline" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================ barra de titulo ======
+         46 px, como no Veenna Core. Os botoes do sistema sao nossos: largos
+         (46), da altura da barra inteira e sem canto, porque encostam na
+         quina da janela — e la o Windows arredonda a janela inteira. O de
+         fechar fica vermelho no mesmo tom que o Windows usa.          -->
+    <Style x:Key="BotaoLegenda" TargetType="Button">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoSuave}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="fundo" Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                            <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelPressionado}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BotaoLegendaFechar" TargetType="Button" BasedOn="{StaticResource BotaoLegenda}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="fundo" Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background" Value="#FFC42B1C" />
+                            <Setter Property="Foreground" Value="White" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="fundo" Property="Background" Value="#FFB0281A" />
+                            <Setter Property="Foreground" Value="White" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Desenho dos botoes da barra, pintado da cor do botao. -->
+    <Style x:Key="IconeLegenda" TargetType="Path">
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="10" />
+        <Setter Property="Height" Value="10" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Fill" Value="{Binding Foreground,
+            RelativeSource={RelativeSource AncestorType=Button}}" />
+    </Style>
+
+    <!-- Etiqueta de origem na fila: ponto na cor da casa + nome. -->
+    <Style x:Key="EtiquetaOrigem" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PincelCartaoForte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PincelBordaCartao}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="8,2,9,3" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Aviso flutuante no rodape: entra, fica uns segundos, sai sozinho. -->
+    <Style x:Key="Aviso" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PincelMenu}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PincelBordaForte}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="14,10,16,10" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.35" Color="Black" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Pilula "Atualizacao disponivel" na barra de titulo. -->
+    <Style x:Key="BotaoPilula" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoNoDestaque}" />
+        <Setter Property="Background" Value="{DynamicResource PincelDestaque}" />
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="fundo" Background="{TemplateBinding Background}"
+                            CornerRadius="14" Padding="12,5">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelDestaqueHover}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Geometry x:Key="GeoMinimizar">M0,4.5 H10 V5.5 H0 Z</Geometry>
+    <Geometry x:Key="GeoMaximizar">M0,0 H10 V10 H0 Z M1,1 V9 H9 V1 Z</Geometry>
+    <Geometry x:Key="GeoRestaurar">M2,0 H10 V8 H8 V10 H0 V2 H2 Z M3,1 V2 H8 V7 H9 V1 Z M1,3 V9 H7 V3 Z</Geometry>
+    <Geometry x:Key="GeoFecharLegenda">M0.7,0 L5,4.3 L9.3,0 L10,0.7 L5.7,5 L10,9.3 L9.3,10 L5,5.7 L0.7,10 L0,9.3 L4.3,5 L0,0.7 Z</Geometry>
+
+    <!-- Simbolo do GitHub, o mesmo desenho que o proprio site usa. A marca e
+         da GitHub Inc. e aparece so para identificar para onde o botao leva. -->
+    <Geometry x:Key="GeoGitHub">M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z</Geometry>
+    <!-- Seta para baixo numa bandeja: "baixar a versao nova". -->
+    <Geometry x:Key="GeoBaixar">M11,3 H13 V13.2 L16.6,9.6 L18,11 L12,17 L6,11 L7.4,9.6 L11,13.2 Z M4,19 H20 V21 H4 Z</Geometry>
+    <!-- Etiqueta: a pagina de versoes publicadas. -->
+    <Geometry x:Key="GeoEtiqueta">M3,3 H11.2 L21,12.8 L12.8,21 L3,11.2 Z M5,5 V10.4 L12.8,18.2 L18.2,12.8 L10.4,5 Z M7.6,6.1 A1.5,1.5 0 1 1 7.6,9.1 A1.5,1.5 0 1 1 7.6,6.1 Z</Geometry>
+    <!-- Ponto de interrogacao num circulo: ajuda e tutorial. -->
+    <Geometry x:Key="GeoAjuda">M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M12,4 A8,8 0 1 1 12,20 A8,8 0 1 1 12,4 Z M11,16 H13 V18 H11 Z M12,6 C9.8,6 8.5,7.4 8.5,9.3 H10.5 C10.5,8.4 11,7.9 12,7.9 C12.9,7.9 13.5,8.4 13.5,9.2 C13.5,10.7 11,10.7 11,13.6 V14.4 H13 V13.8 C13,12 15.5,11.8 15.5,9.1 C15.5,7.3 14.1,6 12,6 Z</Geometry>
+    <!-- Chave: o token. -->
+    <Geometry x:Key="GeoChave">M7.5,6 A5.5,5.5 0 1 0 12.7,13.4 H14 V15.5 H16.5 V13.4 H18 V15.5 H21 V9.6 H12.7 A5.5,5.5 0 0 0 7.5,6 Z M7.5,9.6 A1.9,1.9 0 1 1 7.5,13.4 A1.9,1.9 0 1 1 7.5,9.6 Z</Geometry>
+
+    <!-- Abas dos sites do navegador.
+
+         A ativa muda SO de cor. Usar o BotaoDestaque aqui, que e o que eu
+         tinha feito, mexia no padding e no peso da fonte: o botao crescia e
+         empurrava os vizinhos, entao a barra inteira dancava a cada clique.
+
+         E um ToggleButton porque "ativo" e um estado, nao um estilo trocado
+         por codigo: o gatilho de IsChecked vem depois do de IsMouseOver, e
+         por isso a aba ativa mantem a cor quando o ponteiro passa por cima. -->
+    <Style x:Key="AbaDeSite" TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="Background" Value="{DynamicResource PincelCartaoForte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PincelBorda}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="fundo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelPressionado}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelDestaque}" />
+                            <Setter TargetName="fundo" Property="BorderBrush"
+                                    Value="Transparent" />
+                            <Setter Property="Foreground" Value="White" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BotaoPerigo" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+        <Setter Property="Background" Value="{DynamicResource PincelVermelho}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="20,10" />
+    </Style>
+
+    <!-- Transporte: redondo, só com o símbolo -->
+    <Style x:Key="BotaoTransporte" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+        <Setter Property="Width" Value="44" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="fundo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="22">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelDestaqueSuave}" />
+                            <Setter TargetName="fundo" Property="BorderBrush"
+                                    Value="{DynamicResource PincelDestaque}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelPressionado}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.3" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botão só de ícone, para a barra de título -->
+    <Style x:Key="BotaoTitulo" TargetType="Button">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoSuave}" />
+        <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="fundo" Background="{TemplateBinding Background}" CornerRadius="5">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                            <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BotaoFechar" TargetType="Button" BasedOn="{StaticResource BotaoTitulo}">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#FFC42B1C" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ================================================= entrada ======== -->
+
+    <Style x:Key="CaixaTexto" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="Background" Value="{DynamicResource PincelCartaoForte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PincelBorda}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="fundo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <Grid>
+                            <!-- Dica do que escrever, no Tag; some ao digitar. -->
+                            <TextBlock x:Name="dica" Text="{TemplateBinding Tag}"
+                                       Margin="{TemplateBinding Padding}" Padding="2,0,0,0"
+                                       VerticalAlignment="Center" IsHitTestVisible="False"
+                                       Foreground="{DynamicResource PincelTextoFraco}"
+                                       TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="fundo" Property="BorderBrush"
+                                    Value="{DynamicResource PincelDestaque}" />
+                        </Trigger>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="dica" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CaixaSenha" TargetType="PasswordBox">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="Background" Value="{DynamicResource PincelCartaoForte}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PincelBorda}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PasswordBox">
+                    <Border x:Name="fundo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="fundo" Property="BorderBrush"
+                                    Value="{DynamicResource PincelDestaque}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Interruptor estilo Windows 11 -->
+    <Style x:Key="Interruptor" TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Border x:Name="trilho" Width="40" Height="21" CornerRadius="11"
+                                Background="{DynamicResource PincelCartaoForte}"
+                                BorderBrush="{DynamicResource PincelBordaForte}"
+                                BorderThickness="1"
+                                VerticalAlignment="Center">
+                            <Ellipse x:Name="bolinha" Width="13" Height="13"
+                                     Fill="{DynamicResource PincelTextoSuave}"
+                                     HorizontalAlignment="Left"
+                                     Margin="4,0,0,0" />
+                        </Border>
+                        <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="trilho" Property="Background"
+                                    Value="{DynamicResource PincelDestaque}" />
+                            <Setter TargetName="trilho" Property="BorderBrush"
+                                    Value="{DynamicResource PincelDestaque}" />
+                            <Setter TargetName="bolinha" Property="Fill" Value="White" />
+                            <Setter TargetName="bolinha" Property="HorizontalAlignment" Value="Right" />
+                            <Setter TargetName="bolinha" Property="Margin" Value="0,0,4,0" />
+                            <Setter TargetName="bolinha" Property="Width" Value="15" />
+                            <Setter TargetName="bolinha" Property="Height" Value="15" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================================================ barra fina ====== -->
+
+    
+
+<!-- ============================================ barra de rolagem ==
+         Sem x:Key: vale para toda ScrollBar da janela, inclusive as que o
+         ScrollViewer cria sozinho. Trilho transparente, polegar arredondado
+         que engrossa quando o mouse chega perto, e nada de setas nas pontas.
+    ==================================================================== -->
+
+    <Style x:Key="PolegarRolagem" TargetType="Thumb">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border x:Name="corpo"
+                            Background="{DynamicResource PincelPolegar}"
+                            CornerRadius="4"
+                            Width="{TemplateBinding Width}"
+                            Height="{TemplateBinding Height}"
+                            SnapsToDevicePixels="True" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="corpo" Property="Background"
+                                    Value="{DynamicResource PincelPolegarForte}" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="corpo" Property="Background"
+                                    Value="{DynamicResource PincelPolegarForte}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Width" Value="12" />
+        <Setter Property="MinWidth" Value="12" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid x:Name="raiz" Background="Transparent" Width="12">
+                        <Border x:Name="trilho" Background="Transparent"
+                                CornerRadius="6" Opacity="0" />
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb x:Name="polegar" Style="{StaticResource PolegarRolagem}"
+                                       Width="6" HorizontalAlignment="Center" />
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageDownCommand"
+                                              Opacity="0" Focusable="False" />
+                            </Track.IncreaseRepeatButton>
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageUpCommand"
+                                              Opacity="0" Focusable="False" />
+                            </Track.DecreaseRepeatButton>
+                        </Track>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="polegar" Property="Width" Value="10" />
+                            <Setter TargetName="trilho" Property="Opacity" Value="1" />
+                            <Setter TargetName="trilho" Property="Background"
+                                    Value="{DynamicResource PincelTrilho}" />
+                        </Trigger>
+                        <Trigger Property="Orientation" Value="Horizontal">
+                            <Setter TargetName="raiz" Property="Width" Value="Auto" />
+                            <Setter TargetName="raiz" Property="Height" Value="12" />
+                            <Setter TargetName="PART_Track" Property="IsDirectionReversed"
+                                    Value="False" />
+                            <Setter TargetName="polegar" Property="Width" Value="Auto" />
+                            <Setter TargetName="polegar" Property="Height" Value="6" />
+                            <Setter TargetName="polegar" Property="VerticalAlignment"
+                                    Value="Center" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Orientation" Value="Horizontal" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="polegar" Property="Height" Value="10" />
+                            <Setter TargetName="polegar" Property="Width" Value="Auto" />
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="Height" Value="12" />
+                <Setter Property="MinHeight" Value="12" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+<!-- =================================================== ícones ====
+         Vetores em vez de fonte de ícones: o Segoe Fluent Icons nem sempre
+         resolve, e quando falha o botão vira um quadradinho vazio. Desenho
+         próprio sempre aparece, em qualquer máquina. Grade de 24x24.
+    ==================================================================== -->
+
+    <Geometry x:Key="GeoAnterior">M6,5 H9 V19 H6 Z M19,5 L9.6,12 L19,19 Z</Geometry>
+    <Geometry x:Key="GeoProxima">M15,5 H18 V19 H15 Z M5,5 L14.4,12 L5,19 Z</Geometry>
+    <Geometry x:Key="GeoTocar">M7.5,4.8 L19,12 L7.5,19.2 Z</Geometry>
+    <Geometry x:Key="GeoPausar">M6.5,5 H10 V19 H6.5 Z M14,5 H17.5 V19 H14 Z</Geometry>
+    <Geometry x:Key="GeoParar">M6.5,6.5 H17.5 V17.5 H6.5 Z</Geometry>
+
+    <Style x:Key="IconeBotao" TargetType="Path">
+        <Setter Property="Fill" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="17" />
+        <Setter Property="Height" Value="17" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <!-- O logo do Discord, para o botao que abre o aplicativo. Tracado do
+         Simple Icons; a marca e da Discord Inc. e aparece aqui so para
+         identificar o programa que o botao abre. -->
+    <Geometry x:Key="GeoDiscord">F0 M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z</Geometry>
+
+    <!-- O botao do Discord e secundario, e por isso neutro.
+
+         Ele era roxo-azulado da marca (#5865F2), colado no azul do
+         destaque (#4C8DFF no escuro). Dois azuis diferentes lado a lado
+         brigam: nenhum dos dois diz "clique aqui primeiro", e a tela perde
+         o unico acento que deveria ter. Agora quem usa o acento e so a
+         acao principal — ligar o Alfredo, a aba ativa, a barra de
+         progresso. Abrir o Discord e uma saida para fora do programa, nao
+         a acao principal de tela nenhuma, e o simbolo dele ja o identifica
+         sem precisar da cor. -->
+    <Style x:Key="BotaoDiscord" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+        <Setter Property="Padding" Value="14,9" />
+    </Style>
+
+    <!-- O logo do YouTube, para a aba do navegador embutido. Tracado do
+         Simple Icons; a marca e da Google LLC e aparece aqui so para
+         identificar o site que a aba abre. -->
+    <Geometry x:Key="GeoYouTube">M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z</Geometry>
+    <SolidColorBrush x:Key="PincelYouTube" Color="#FFFF0000" />
+
+    <!-- Globo da aba do navegador. O anel por fora, e dentro dele o equador
+         e o meridiano. O meridiano vem em dois gomos, cortados no equador:
+         desenhado inteiro, o cruzamento viraria buraco no preenchimento
+         par-impar. -->
+    <Geometry x:Key="GeoGlobo">M2,12 A10,10 0 0 1 22,12 A10,10 0 0 1 2,12 Z M3.6,12 A8.4,8.4 0 0 0 20.4,12 A8.4,8.4 0 0 0 3.6,12 Z M3.6,11.2 H20.4 V12.8 H3.6 Z M12,3.6 A4.9,8.4 0 0 0 7.1,11.2 H8.75 A3.3,6.9 0 0 1 12,5.2 A3.3,6.9 0 0 1 15.25,11.2 H16.9 A4.9,8.4 0 0 0 12,3.6 Z M12,20.4 A4.9,8.4 0 0 1 7.1,12.8 H8.75 A3.3,6.9 0 0 0 12,18.8 A3.3,6.9 0 0 0 15.25,12.8 H16.9 A4.9,8.4 0 0 1 12,20.4 Z</Geometry>
+
+
+    <Geometry x:Key="GeoCasa">M12,3 L21,10.5 V21 H14.5 V15 H9.5 V21 H3 V10.5 Z</Geometry>
+    <Geometry x:Key="GeoEngrenagem">M12,8.4 A3.6,3.6 0 1 0 12,15.6 A3.6,3.6 0 1 0 12,8.4 Z M19.4,12.9 l2,1.1 -2,3.5 -2.2,-0.9 a7.6,7.6 0 0 1 -1.9,1.1 l-0.3,2.3 h-4 l-0.3,-2.3 a7.6,7.6 0 0 1 -1.9,-1.1 l-2.2,0.9 -2,-3.5 2,-1.1 a7.7,7.7 0 0 1 0,-1.8 l-2,-1.1 2,-3.5 2.2,0.9 a7.6,7.6 0 0 1 1.9,-1.1 l0.3,-2.3 h4 l0.3,2.3 a7.6,7.6 0 0 1 1.9,1.1 l2.2,-0.9 2,3.5 -2,1.1 a7.7,7.7 0 0 1 0,1.8 Z</Geometry>
+    <Geometry x:Key="GeoMais">M11,4 H13 V11 H20 V13 H13 V20 H11 V13 H4 V11 H11 Z</Geometry>
+    <Geometry x:Key="GeoVoltarSeta">M10.5,5 L12,6.4 L7.9,10.5 H20 v2 H7.9 l4.1,4.1 L10.5,18 L4,11.5 Z</Geometry>
+    <Geometry x:Key="GeoRecarregar">M12,5 V2.5 L8,6 l4,3.5 V7 a5,5 0 1 1 -5,5 H5 a7,7 0 1 0 7,-7 Z</Geometry>
+
+    <!-- ============================================================ abas ==
+         Faixa de navegacao no estilo do Windows 11: pilula discreta para a
+         aba ativa, nada de moldura de TabControl classico.
+    ==================================================================== -->
+
+    <Style x:Key="Aba" TargetType="TabItem">
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoSuave}" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <!-- Cursor aqui, e nao no estilo do TabItem: Cursor e
+                         propriedade herdada, e o TabItem contem a pagina
+                         inteira — a maozinha vazava para tudo que estava
+                         dentro da aba. -->
+                    <Border x:Name="fundo" CornerRadius="8" Padding="16,9"
+                            Cursor="Hand" Background="Transparent">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentPresenter ContentSource="Header"
+                                              VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelCartaoForte}" />
+                            <Setter Property="Foreground"
+                                    Value="{DynamicResource PincelTexto}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Transporte menor, para a barra do tocador no rodape: o de 44 px
+         nao cabe junto com a barra de progresso sem engordar o rodape. -->
+    <!-- Nota musical, para a capa vazia do tocador: duas figuras, a
+         cabeca em dois arcos e a haste com a bandeirola. -->
+    <Geometry x:Key="GeoNota">M 5.6,14.6 A 3.4,2.7 0 1 0 12.4,14.6 A 3.4,2.7 0 1 0 5.6,14.6 Z M 11.2,14.6 L 11.2,3.2 L 17.4,5.0 C 18.6,6.5 18.2,8.6 16.4,9.6 L 16.4,7.2 L 12.8,6.1 L 12.8,14.6 Z</Geometry>
+
+    <!-- ============================================ estados vazios ====
+
+         Area vazia nao e area quebrada, e dizer isso e trabalho da tela.
+         Um icone apagado, uma frase que nomeia o estado e outra que diz
+         como sair dele. Tudo centrado e em cinza: e informacao de fundo,
+         nao chamado para acao. -->
+
+    <!-- Linha de resultado da busca: sem o azul de selecao do sistema,
+         porque aqui selecionar nao significa nada — o que vale e o botao
+         de por na fila. Sobra o realce do ponteiro, para a linha responder
+         ao mouse. -->
+    <Style x:Key="ItemDoResultado" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,1,0,1" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="fundo" CornerRadius="6" Background="Transparent"
+                            Padding="10,7">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Geometry x:Key="GeoRelogio">M 11,1 A 10,10 0 1 0 11,21 A 10,10 0 1 0 11,1 Z M 11,3 A 8,8 0 1 1 11,19 A 8,8 0 1 1 11,3 Z M 10,6 L 12,6 L 12,10.6 L 15.4,12.6 L 14.4,14.3 L 10,11.7 Z</Geometry>
+
+    <Geometry x:Key="GeoLupa">M 9,2 A 7,7 0 1 0 9,16 A 7,7 0 1 0 9,2 Z M 9,4 A 5,5 0 1 1 9,14 A 5,5 0 1 1 9,4 Z M 14.1,15.5 L 15.5,14.1 L 19.6,18.2 A 1,1 0 0 1 18.2,19.6 Z</Geometry>
+
+    <Geometry x:Key="GeoLista">M 3,4 h 14 a 1,1 0 0 1 0,2 h -14 a 1,1 0 0 1 0,-2 Z M 3,9 h 14 a 1,1 0 0 1 0,2 h -14 a 1,1 0 0 1 0,-2 Z M 3,14 h 9 a 1,1 0 0 1 0,2 h -9 a 1,1 0 0 1 0,-2 Z</Geometry>
+
+    <Geometry x:Key="GeoTerminal">M 4,4.4 L 11.4,10.5 L 4,16.6 L 5.6,18.2 L 14.6,10.5 L 5.6,2.8 Z M 11.6,15.6 h 7.4 v 2.4 h -7.4 Z</Geometry>
+
+    <Style x:Key="IconeVazio" TargetType="Path">
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="26" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Opacity" Value="0.55" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Fill" Value="{DynamicResource PincelTextoFraco}" />
+    </Style>
+
+    <Style x:Key="TituloVazio" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoSuave}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,12,0,0" />
+    </Style>
+
+    <Style x:Key="DicaVazia" TargetType="TextBlock" BasedOn="{StaticResource Subtitulo}">
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoFraco}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,4,0,0" />
+        <Setter Property="MaxWidth" Value="360" />
+    </Style>
+
+    <Style x:Key="BotaoTransportePequeno" TargetType="Button"
+           BasedOn="{StaticResource BotaoTransporte}">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+    </Style>
+
+    <!-- ================================================ lateral ========
+
+         A navegacao mora numa faixa a esquerda, no estilo do Windows 11.
+         O item ativo nao muda de tamanho nem de peso: ganha fundo, cor e
+         uma barrinha de acento colada na borda esquerda. Assim a lista nao
+         "pula" quando voce troca de pagina. -->
+
+    <Style x:Key="ItemDaLateral" TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource PincelTextoSuave}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Margin" Value="0,2,0,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                        <Border x:Name="fundo" CornerRadius="6" Background="Transparent"
+                                Height="38" />
+
+                        <!-- A barrinha de acento: 3 px colados na esquerda. -->
+                        <Border x:Name="acento" Width="3" Height="18" CornerRadius="2"
+                                HorizontalAlignment="Left" VerticalAlignment="Center"
+                                Background="{DynamicResource PincelDestaque}"
+                                Visibility="Collapsed" />
+
+                        <ContentPresenter VerticalAlignment="Center"
+                                          HorizontalAlignment="Left"
+                                          Margin="16,0,12,0" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                            <Setter Property="Foreground"
+                                    Value="{DynamicResource PincelTexto}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelCartaoForte}" />
+                            <Setter TargetName="acento" Property="Visibility"
+                                    Value="Visible" />
+                            <Setter Property="Foreground"
+                                    Value="{DynamicResource PincelTexto}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- O icone de um item da lateral, pintado da cor do texto dele. -->
+    <Style x:Key="IconeDaLateral" TargetType="Path">
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,12,0" />
+        <Setter Property="Fill" Value="{Binding Foreground,
+            RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+    </Style>
+
+    <!-- Rotulo de secao da lateral: "NAVEGACAO". -->
+    <Style x:Key="RotuloDaLateral" TargetType="TextBlock" BasedOn="{StaticResource Rotulo}">
+        <Setter Property="Margin" Value="16,0,0,6" />
+    </Style>
+
+    <!-- O TabControl perdeu a faixa de abas: quem troca de pagina agora e a
+         lateral, e aqui so sobra o conteudo da pagina selecionada. -->
+    <Style x:Key="AbasSemCabecalho" TargetType="TabControl">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <!-- O nome importa: o TabControl procura esta parte pelo
+                         nome para jogar nela a pagina selecionada. Sem ele a
+                         area fica em branco. -->
+                    <Grid>
+                        <!-- Faixa invisivel, mas presente: sem um painel de
+                             itens o TabControl nao cria as abas para a
+                             acessibilidade, e leitor de tela (e automacao)
+                             nao enxergava nada dentro das paginas. -->
+                        <TabPanel IsItemsHost="True" Visibility="Collapsed" />
+                        <ContentPresenter x:Name="PART_SelectedContentHost"
+                                          ContentSource="SelectedContent" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Abas" TargetType="TabControl">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <!-- StackPanel, nao TabPanel: o TabPanel empurra a aba
+                             selecionada alguns pixels para fora da faixa, para
+                             ela "encostar" na moldura do TabControl classico.
+                             Sem moldura, isso so corta a pilula. -->
+                        <StackPanel Grid.Row="0" IsItemsHost="True"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Left" Margin="0,0,0,12" />
+                        <ContentPresenter Grid.Row="1" ContentSource="SelectedContent" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Icone pequeno dentro do cabecalho de uma aba -->
+    <Style x:Key="IconeAba" TargetType="Path">
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="15" />
+        <Setter Property="Height" Value="15" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="Fill" Value="{Binding Foreground,
+            RelativeSource={RelativeSource AncestorType=TabItem}}" />
+    </Style>
+
+    <!-- ================================================ menu da bandeja ==
+         O menu do icone na bandeja. O menu nativo do WinForms e cinza,
+         quadrado e ignora o tema; este acompanha o tema do painel, tem
+         canto arredondado e sombra, como os menus do Windows 11.
+    ==================================================================== -->
+
+    <Style x:Key="SeparadorMenu" TargetType="Separator">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Margin" Value="10,5" />
+        <Setter Property="Background" Value="{DynamicResource PincelBorda}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Separator">
+                    <Border Height="1" Background="{TemplateBinding Background}" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ItemDeMenu" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="fundo" CornerRadius="6" Margin="4,1"
+                            Background="Transparent" Padding="10,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="22" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter x:Name="icone" Grid.Column="0"
+                                              ContentSource="Icon"
+                                              VerticalAlignment="Center" />
+                            <ContentPresenter Grid.Column="1" ContentSource="Header"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.38" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MenuDaBandeja" TargetType="ContextMenu">
+        <Setter Property="HasDropShadow" Value="True" />
+        <Setter Property="MinWidth" Value="220" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <!-- A margem deixa espaco para a sombra cair sem ser
+                         cortada pela janela do popup. -->
+                    <Border Margin="12" CornerRadius="8" Padding="0,4"
+                            Background="{DynamicResource PincelMenu}"
+                            BorderBrush="{DynamicResource PincelBordaForte}"
+                            BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18" ShadowDepth="3"
+                                              Direction="270" Opacity="0.32"
+                                              Color="Black" />
+                        </Border.Effect>
+                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Geometry x:Key="GeoArrastar">M9,5.5 a1.6,1.6 0 1 1 0,0.01 Z M15,5.5 a1.6,1.6 0 1 1 0,0.01 Z M9,12 a1.6,1.6 0 1 1 0,0.01 Z M15,12 a1.6,1.6 0 1 1 0,0.01 Z M9,18.5 a1.6,1.6 0 1 1 0,0.01 Z M15,18.5 a1.6,1.6 0 1 1 0,0.01 Z</Geometry>
+    <Geometry x:Key="GeoFechar">M6.4,5 L12,10.6 L17.6,5 L19,6.4 L13.4,12 L19,17.6 L17.6,19 L12,13.4 L6.4,19 L5,17.6 L10.6,12 L5,6.4 Z</Geometry>
+
+    <!-- ============================================== itens da fila ======
+         Linha arrastavel, no espirito do YouTube Music: pega-se pelos
+         pontinhos da esquerda e solta-se onde deve ficar. A linha realcada
+         no topo mostra onde a faixa vai cair.
+    ==================================================================== -->
+
+    <Style x:Key="ItemDaFila" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,1" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <StackPanel>
+                        <!-- O vao: o espaco que se abre onde a faixa vai cair.
+                             Uma linha fina diz "aqui"; um vao diz "aqui, e e
+                             deste tamanho". E o que o YouTube Music faz. -->
+                        <Border x:Name="vao" Height="0" CornerRadius="6"
+                                Background="{DynamicResource PincelDestaqueSuave}" />
+
+                        <Border x:Name="fundo" CornerRadius="6" Background="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                    </StackPanel>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fundo" Property="Background"
+                                    Value="{DynamicResource PincelHover}" />
+                        </Trigger>
+
+                        <DataTrigger Binding="{Binding AlvoDaSolta}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="vao"
+                                                         Storyboard.TargetProperty="Height"
+                                                         To="34" Duration="0:0:0.12">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="vao"
+                                                         Storyboard.TargetProperty="Height"
+                                                         To="0" Duration="0:0:0.10" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+
+                        <!-- Quem esta sendo arrastada vira o buraco deixado
+                             para tras: o desenho dela agora mora no cursor. -->
+                        <DataTrigger Binding="{Binding SendoArrastada}" Value="True">
+                            <Setter TargetName="fundo" Property="Opacity" Value="0.22" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BotaoIconeDiscreto" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Opacity" Value="0.55" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Opacity" Value="1" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Geometry x:Key="GeoSomLigado">M4,9.5 H7 L11,6 V18 L7,14.5 H4 Z M13.6,9 a4,4 0 0 1 0,6 V9 Z M16,6.4 a7.4,7.4 0 0 1 0,11.2 v-2.1 a5.4,5.4 0 0 0 0,-7 Z</Geometry>
+    <Geometry x:Key="GeoSomMudo">M4,9.5 H7 L11,6 V18 L7,14.5 H4 Z M14.2,9.6 L15.4,8.4 L17.6,10.6 L19.8,8.4 L21,9.6 L18.8,11.8 L21,14 L19.8,15.2 L17.6,13 L15.4,15.2 L14.2,14 L16.4,11.8 Z</Geometry>
+
+    <!-- ================================================== dica (tooltip) ==
+
+         Sem estilo, a dica do Windows sai num retangulo branco com borda
+         cinza, de 1998, que no tema escuro parece um defeito. Esta e a
+         mesma caixa dos cartoes: fundo do menu, borda suave, canto redondo.
+         Sem x:Key de proposito, para valer em toda dica da janela.          -->
+    <Style TargetType="ToolTip">
+        <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+        <Setter Property="FontFamily" Value="{StaticResource Fonte}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HasDropShadow" Value="False" />
+        <Setter Property="HorizontalOffset" Value="0" />
+        <Setter Property="VerticalOffset" Value="6" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Background="{DynamicResource PincelMenu}"
+                            BorderBrush="{DynamicResource PincelBorda}"
+                            BorderThickness="1" CornerRadius="6"
+                            Padding="10,6" SnapsToDevicePixels="True">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

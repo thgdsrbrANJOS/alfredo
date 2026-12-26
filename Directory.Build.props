@@ -1,0 +1,8 @@
+<Project>
+  <!-- A versao do Alfredo mora num lugar so: VERSION.txt, na raiz. O painel,
+       o instalador e a ferramenta de publicacao leem daqui; o Publicar.ps1
+       copia o mesmo numero para o package.json do bot. -->
+  <PropertyGroup>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION.txt').Trim())</Version>
+  </PropertyGroup>
+</Project>

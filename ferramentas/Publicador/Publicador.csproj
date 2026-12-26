@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ferramenta de quem publica: gera a chave de assinatura, guarda a
+       metade privada cifrada pelo Windows (DPAPI) e assina o latest.json.
+       Nao vai para o instalador nem para o repositorio de versoes. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Publicador</AssemblyName>
+    <RootNamespace>AlfredoPublicador</RootNamespace>
+
+    <!-- So pelo DPAPI (ProtectedData), que vem com o Windows Desktop. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- O mesmo codigo que o painel usa para conferir: o que um assina, o
+       outro confere, sem duas copias que possam divergir. -->
+  <ItemGroup>
+    <Compile Include="..\..\painel\Servicos\ManifestoDeVersao.cs" Link="Compartilhado\ManifestoDeVersao.cs" />
+    <Compile Include="..\..\painel\Servicos\ChavePublica.cs" Link="Compartilhado\ChavePublica.cs" />
+    <Compile Include="..\..\painel\Servicos\Links.cs" Link="Compartilhado\Links.cs" />
+  </ItemGroup>
+
+</Project>

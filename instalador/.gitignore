@@ -1,0 +1,5 @@
+bin/
+obj/
+
+# A carga e gerada pelo empacotar.ps1: 73 MB que nao devem entrar em git.
+Recursos/carga.zip

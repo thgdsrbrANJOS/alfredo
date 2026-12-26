@@ -1,0 +1,112 @@
+## Política de privacidade
+
+Versão 2.2 - 26 de dezembro de 2026
+
+Resumo em uma linha: o programa não tem telemetria, não tem servidor e
+não manda nada para o autor. Tudo que ele guarda fica na sua máquina.
+
+## 1. O que o programa NÃO faz
+
+- Não coleta telemetria, estatística de uso, relatório de erro ou
+  identificador de máquina.
+- Não tem servidor próprio. Não existe nenhum endereço do autor para o
+  qual o programa envie dados.
+- Não cria conta, não pede e-mail, não pede cadastro.
+- Não lê os seus arquivos pessoais nem o seu histórico de navegação.
+- Não envia o seu token do Discord para lugar nenhum a não ser para o
+  próprio Discord, no momento de ligar o bot.
+
+## 2. O que fica guardado na sua máquina
+
+Na pasta do programa, dentro de Arquivos de Programas:
+- os arquivos do painel e do bot, e nada mais.
+
+Em %APPDATA%\Alfredo (a sua pasta de usuário):
+- token.dat: o token do seu bot, cifrado com a DPAPI do Windows. A chave
+  é derivada da sua conta de usuário: outro usuário da mesma máquina, ou
+  o mesmo arquivo copiado para outro computador, não consegue abrir. O
+  painel escreve esse arquivo, lê para ligar o bot e nunca o mostra de
+  volta na tela.
+- config.json: tema, idioma, prefixo do chat, pasta do bot, tamanho da
+  janela e as opções de comportamento. Texto simples, nenhum segredo.
+- historico.json: as últimas músicas que tocaram, para a página Histórico.
+  Só título, link, duração e quem pediu.
+- player-no-chat.json: em qual canal e mensagem está o player do bot,
+  para apagar o antigo quando ele liga de novo. Só números de canal e de
+  mensagem.
+- navegador\: o perfil do navegador embutido do painel - cookies,
+  sessão e dados de site, inclusive o login que você fizer no YouTube.
+  Fica só aqui, como ficaria no seu navegador normal. Apagar essa pasta
+  desloga você de tudo que estava aberto nessa aba.
+
+Em %APPDATA%\Alfredo\.env, se você preferir esse caminho ao cofre:
+- o token em texto simples. O painel não escreve esse arquivo; ele existe
+  apenas se você o criar à mão, e é menos seguro que o cofre.
+
+Nenhum desses arquivos sai da máquina por iniciativa do programa.
+
+## 3. Com quem a sua máquina conversa
+
+O programa só fala com quem ele precisa para funcionar:
+
+- Discord (discord.com, gateway.discord.gg e os servidores de voz): para
+  o bot existir, receber comandos e transmitir o áudio. Vai o token, as
+  mensagens que o bot manda e o áudio. O que o Discord faz com isso está
+  na política de privacidade do Discord.
+- YouTube e outras fontes públicas, via yt-dlp: para descobrir o título,
+  a duração, a capa e o endereço do áudio. O pedido parte da sua
+  máquina, com o seu IP, como se você tivesse aberto a página.
+- Spotify (open.spotify.com), quando você manda um link de lá: o bot abre
+  a página pública do player embutido para ler o nome das faixas, como
+  faria qualquer site que incorpora um Spotify. Sem conta, sem chave, sem
+  login. Nenhum áudio, e nada seu é enviado junto.
+- Microsoft, através do WebView2, na aba Navegador: o navegador embutido é
+  o mesmo motor do Edge e se comporta como ele.
+- GitHub (github.com e objects.githubusercontent.com), para procurar
+  versão nova: o painel baixa um arquivo pequeno e assinado da página de
+  versões do Alfredo e, se você aceitar a atualização, o instalador novo.
+  Vai só o pedido comum de qualquer navegador, com o seu IP. Dá para
+  desligar em Ajustes → Atualizações.
+- winget, durante a instalação, para baixar os programas de apoio dos
+  repositórios oficiais da Microsoft e dos projetos.
+
+Não existe nenhuma outra conexão. Se você quiser conferir, o código está
+inteiro na pasta instalada, em texto, sem ofuscação.
+
+## 4. O servidor local
+
+O painel e o bot conversam por HTTP em 127.0.0.1:49731, um endereço que
+só existe dentro da sua máquina e não aceita conexão de fora. Por ali
+passam o status da fila e os comandos dos botões. Esse mesmo servidor
+serve de tranca: se ele já está de pé, é porque o bot já está ligado.
+
+## 5. O que o seu bot vê no Discord
+
+Se você ativar a permissão Message Content Intent no Portal do Discord,
+para usar comandos com prefixo, o bot passa a receber o texto das
+mensagens dos canais em que ele está. Ele lê, procura o prefixo, executa
+o comando e descarta. Nada é gravado em disco e nada é enviado adiante.
+Se você não ativar essa permissão, o bot funciona apenas por comandos de
+barra e não recebe o texto de mensagem nenhuma.
+
+O console do painel mostra o que o bot está fazendo enquanto a janela
+está aberta. Esse texto vive na memória e morre quando você fecha o
+painel; não existe arquivo de log.
+
+## 6. Crianças
+
+O programa não é dirigido a crianças e não coleta dado nenhum, de
+ninguém. O Discord exige 13 anos ou mais, ou a idade mínima do seu país.
+
+## 7. Apagar os seus dados
+
+Como nada está em servidor nenhum, não existe pedido a fazer: apague a
+pasta %APPDATA%\Alfredo e não sobra nada. O desinstalador oferece fazer
+isso por você. Para apagar o bot em si, vá ao Portal do Desenvolvedor do
+Discord e exclua a aplicação.
+
+## 8. Mudanças
+
+Se esta política mudar, a versão e a data no topo mudam junto, e o texto
+novo vem com a atualização. Não há como avisar você de outra forma:
+o programa não sabe quem você é.

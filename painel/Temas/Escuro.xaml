@@ -1,0 +1,64 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Paleta escura em camadas, como o Windows 11 desenha os aplicativos
+         dele (Configurações, Media Player):
+
+           base    a barra de título, a lateral e o tocador — o "chão"
+           camada  a área das páginas, um degrau acima, com canto redondo
+           cartão  cada bloco de conteúdo, mais um degrau, com fio de borda
+
+         Cores sólidas, não transparências sobre o Mica. Cartão translúcido
+         por cima de um fundo que muda com o papel de parede virava um
+         retângulo cinza chapado — era o "bloco" que destoava. Aqui cada
+         degrau é uma cor escolhida, e o que separa um do outro é um passo
+         pequeno de luz e um fio de borda, não um contraste forte.
+
+         O acento continua o azul do Alfredo (o LED da cadeira); o dourado
+         do brasão aparece só em avisos. -->
+
+    <Color x:Key="CorFundo">#FF1C1D21</Color>
+    <Color x:Key="CorBordaJanela">#FF34363C</Color>
+    <Color x:Key="CorDestaque">#FF5B9BFF</Color>
+    <Color x:Key="CorOuro">#FFE3B341</Color>
+
+    <SolidColorBrush x:Key="PincelFundo"        Color="#FF1C1D21" />
+    <SolidColorBrush x:Key="PincelCamada"       Color="#FF232429" />
+    <SolidColorBrush x:Key="PincelBordaCamada"  Color="#FF2E3036" />
+
+    <SolidColorBrush x:Key="PincelCartao"       Color="#FF2A2B31" />
+    <SolidColorBrush x:Key="PincelCartaoForte"  Color="#FF33353C" />
+    <SolidColorBrush x:Key="PincelBorda"        Color="#FF3B3D45" />
+    <SolidColorBrush x:Key="PincelBordaCartao"  Color="#FF33353B" />
+    <SolidColorBrush x:Key="PincelBordaForte"   Color="#FF4A4D57" />
+
+    <SolidColorBrush x:Key="PincelTexto"        Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="PincelTextoSuave"   Color="#FFB4B8C2" />
+    <SolidColorBrush x:Key="PincelTextoFraco"   Color="#FF80858F" />
+
+    <SolidColorBrush x:Key="PincelDestaque"         Color="#FF4C8DFF" />
+    <SolidColorBrush x:Key="PincelDestaqueHover"    Color="#FF649DFF" />
+    <SolidColorBrush x:Key="PincelDestaquePressionado" Color="#FF3F7BE6" />
+    <SolidColorBrush x:Key="PincelDestaqueSuave"    Color="#294C8DFF" />
+    <SolidColorBrush x:Key="PincelTextoNoDestaque"  Color="#FFFFFFFF" />
+
+    <SolidColorBrush x:Key="PincelOuro"         Color="#FFE3B341" />
+    <SolidColorBrush x:Key="PincelOuroSuave"    Color="#24E3B341" />
+    <SolidColorBrush x:Key="PincelVerde"        Color="#FF4CC264" />
+    <SolidColorBrush x:Key="PincelVermelho"     Color="#FFF05252" />
+    <SolidColorBrush x:Key="PincelCinza"        Color="#FF6B7280" />
+
+    <SolidColorBrush x:Key="PincelHover"        Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="PincelPressionado"  Color="#0AFFFFFF" />
+
+    <SolidColorBrush x:Key="PincelConsoleFundo" Color="#FF1A1B1F" />
+    <SolidColorBrush x:Key="PincelConsoleTexto" Color="#FFB9C2D0" />
+
+    <SolidColorBrush x:Key="PincelPolegar"      Color="#59FFFFFF" />
+    <SolidColorBrush x:Key="PincelPolegarForte" Color="#A6FFFFFF" />
+    <SolidColorBrush x:Key="PincelTrilho"       Color="#14FFFFFF" />
+
+    <SolidColorBrush x:Key="PincelMenu"         Color="#FF2C2D33" />
+    <SolidColorBrush x:Key="PincelVeu"          Color="#99000000" />
+
+</ResourceDictionary>

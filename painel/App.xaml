@@ -1,0 +1,14 @@
+<Application x:Class="AlfredoPainel.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Posição 0: o tema, trocado em tempo de execução. -->
+                <ResourceDictionary Source="Temas/Escuro.xaml" />
+                <ResourceDictionary Source="Temas/Estilos.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

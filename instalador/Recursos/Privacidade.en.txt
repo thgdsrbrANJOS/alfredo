@@ -1,0 +1,115 @@
+## Privacy policy
+
+Version 2.2 - December 26, 2026
+
+In one line: the program has no telemetry, no server and sends nothing to
+the author. Everything it stores stays on your machine.
+
+## 1. What the program does NOT do
+
+- It does not collect telemetry, usage statistics, error reports or
+  machine identifiers.
+- It has no server of its own. There is no author address to which the
+  program sends data.
+- It does not create accounts, ask for an email or ask you to sign up.
+- It does not read your personal files or your browsing history.
+- It does not send your Discord token anywhere except to Discord itself,
+  when starting the bot.
+
+## 2. What is stored on your machine
+
+In the program folder, inside Program Files:
+- the panel and bot files, and nothing else.
+
+In %APPDATA%\Alfredo (your user folder):
+- token.dat: your bot's token, encrypted with Windows DPAPI. The key is
+  derived from your user account: another user on the same machine, or
+  the same file copied to another computer, cannot open it. The panel
+  writes this file, reads it to start the bot and never shows it back on
+  screen.
+- config.json: theme, language, chat prefix, bot folder, window size and
+  the behavior options. Plain text, no secrets.
+- historico.json: the last songs that played, for the History page.
+  Only title, link, length and who asked for it.
+- player-no-chat.json: which channel and message hold the bot's player,
+  so the old one is deleted when the bot starts again. Only channel and
+  message numbers.
+- navegador\: the profile of the panel's built-in browser - cookies,
+  session and site data, including any login you make there. It stays
+  only here, as it would in your normal browser. Deleting this folder
+  signs you out of everything that was open in that tab.
+
+In %APPDATA%\Alfredo\.env, if you prefer that route to the vault:
+- the token in plain text. The panel does not write this file; it only
+  exists if you create it by hand, and it is less secure than the vault.
+
+None of these files leaves the machine on the program's initiative.
+
+## 3. Who your machine talks to
+
+The program only talks to what it needs in order to work:
+
+- Discord (discord.com, gateway.discord.gg and the voice servers): for the
+  bot to exist, receive commands and stream audio. The token, the
+  messages the bot sends and the audio go there. What Discord does with
+  them is in Discord's privacy policy.
+- YouTube and other public sources, through yt-dlp: to find the title,
+  duration, cover and audio address. The request comes from your machine,
+  with your IP, as if you had opened the page.
+- Spotify (open.spotify.com), when you send a link from there: the bot
+  opens the public page of the embedded player to read the track names,
+  like any site that embeds Spotify would. No account, no key, no login.
+  No audio, and nothing of yours is sent along.
+- Microsoft, through WebView2, in the Browser tab: the built-in browser
+  is the same engine as Edge and behaves like it.
+- GitHub (github.com and objects.githubusercontent.com), to look for a new
+  version: the panel downloads a small signed file from Alfredo's
+  releases page and, if you accept the update, the new installer. Only
+  the ordinary request any browser makes goes along, with your IP. You
+  can turn this off in Settings → Updates.
+- winget, during installation, to download the support programs from the
+  official repositories of Microsoft and of each project.
+
+There is no other connection.
+
+## 4. The local server
+
+The panel and the bot talk over HTTP at 127.0.0.1:49731, an address that
+only exists inside your machine and does not accept outside connections.
+The queue status and the button commands go through it. The same server
+works as a lock: if it is already up, the bot is already running.
+
+## 5. What your bot sees on Discord
+
+If you enable the Message Content Intent permission in the Discord Portal,
+to use prefix commands, the bot starts receiving the text of messages in
+the channels it is in. It reads them, looks for the prefix, runs the
+command and discards them. Nothing is written to disk and nothing is sent
+on. If you do not enable that permission, the bot works only with slash
+commands and does not receive the text of any message.
+
+The panel console shows what the bot is doing while the window is open.
+That text lives in memory and dies when you close the panel; there is no
+log file.
+
+## 6. Children
+
+The program is not aimed at children and collects no data from anyone.
+Discord requires users to be 13 or older, or the minimum age in your
+country.
+
+## 7. Deleting your data
+
+Since nothing is on any server, there is no request to make: delete the
+%APPDATA%\Alfredo folder and nothing is left. The uninstaller offers to do
+this for you. To delete the bot itself, go to the Discord Developer Portal
+and delete the application.
+
+## 8. Changes
+
+If this policy changes, the version and date at the top change with it,
+and the new text comes with the update. There is no other way to tell you:
+the program does not know who you are.
+
+This policy is a translation. If there is any conflict, the Portuguese
+version prevails.
