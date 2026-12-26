@@ -19,6 +19,9 @@
 <a href="https://github.com/thgdsrbrANJOS/alfredo-releases/releases/latest">
   <img src="https://img.shields.io/badge/Baixar%20o%20instalador-4a8cff?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar o instalador" />
 </a>
+<a href="#-apoie-o-projeto">
+  <img src="https://img.shields.io/badge/Apoie%20o%20projeto-e5484d?style=for-the-badge&logo=paypal&logoColor=white" alt="Apoie o projeto" />
+</a>
 
 <br><br>
 
@@ -84,6 +87,11 @@ O Alfredo não é um bot hospedado por terceiros que você convida para o servid
     <td><img src="docs/imagens/tutorial-pt-claro.png" alt="Primeiros passos, tema claro" /></td>
   </tr>
   <tr><td colspan="2" align="center"><sub><b>Primeiros passos:</b> do Portal do Desenvolvedor ao convite no servidor, em sete passos.</sub></td></tr>
+  <tr>
+    <td><img src="docs/imagens/apoio-pt-escuro.png" alt="Apoie o projeto, tema escuro" /></td>
+    <td><img src="docs/imagens/apoio-pt-claro.png" alt="Apoie o projeto, tema claro" /></td>
+  </tr>
+  <tr><td colspan="2" align="center"><sub><b>Apoie o projeto:</b> o coração na barra de cima abre o QR code e o link da doação.</sub></td></tr>
 </table>
 
 ### Instalador
@@ -158,6 +166,28 @@ dotnet run
 cd ..\instalador
 .\empacotar.ps1
 ```
+
+## 💙 Apoie o projeto
+
+<table>
+  <tr>
+    <td width="210" align="center">
+      <a href="https://www.paypal.com/donate/?business=5VSCNP5YATGR2&no_recurring=0&item_name=O+Alfredo+%C3%A9+gr%C3%A1tis%2C+sem+an%C3%BAncios+e+sem+limites.+Se+ele+anima+o+seu+servidor%2C+apoie+o+projeto%21+%F0%9F%92%99&currency_code=BRL"><img src="docs/imagens/doacao-qr.png" width="180" alt="QR code da página de doação" /></a>
+      <br><sub>Aponte a câmera do celular</sub>
+    </td>
+    <td>
+      O Alfredo é feito com carinho e distribuído de graça: sem anúncios, sem plano pago e sem limite de músicas.
+      Se ele já animou as noites do seu servidor, considere apoiar o projeto. Qualquer valor ajuda a manter o
+      mordomo em serviço e a trazer novidades para todo mundo.
+      <br><br>
+      <a href="https://www.paypal.com/donate/?business=5VSCNP5YATGR2&no_recurring=0&item_name=O+Alfredo+%C3%A9+gr%C3%A1tis%2C+sem+an%C3%BAncios+e+sem+limites.+Se+ele+anima+o+seu+servidor%2C+apoie+o+projeto%21+%F0%9F%92%99&currency_code=BRL">
+        <img src="https://img.shields.io/badge/Doar%20pelo%20PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white" alt="Doar pelo PayPal" />
+      </a>
+      <br><br>
+      <sub>A doação é pelo PayPal, com cartão ou saldo, e você escolhe o valor. Também dá para doar pelo coração ❤ na barra de cima do painel. Quem não doar continua com o Alfredo inteiro, do mesmo jeito.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Licença
 

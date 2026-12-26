@@ -1,6 +1,6 @@
 {
   "name": "alfredo",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Alfredo - bot de musica do YouTube para Discord",
   "type": "module",
   "main": "index.js",

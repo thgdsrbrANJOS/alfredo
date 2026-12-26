@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <Resource Include="Recursos\alfredo.ico" />
+    <Resource Include="Recursos\doacao-qr.png" />
     <Resource Include="Recursos\alfredo.png" Condition="Exists('Recursos\alfredo.png')" />
   </ItemGroup>
 

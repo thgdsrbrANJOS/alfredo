@@ -101,6 +101,7 @@ public partial class MainWindow
             if (a == "--tema=claro") App.AplicarTema(Tema.Claro, salvar: false);
             if (a == "--tema=escuro") App.AplicarTema(Tema.Escuro, salvar: false);
             if (a == "--tutorial") Dispatcher.BeginInvoke(AbrirTutorial, DispatcherPriority.ApplicationIdle);
+            if (a == "--apoio") Dispatcher.BeginInvoke(AbrirApoio, DispatcherPriority.ApplicationIdle);
             if (a.StartsWith("--tutorial=") && int.TryParse(a[11..], out var ps))
                 Dispatcher.BeginInvoke(() => { AbrirTutorial(); _passo = Math.Clamp(ps, 0, _passos.Length - 1); MostrarPasso(); }, DispatcherPriority.ApplicationIdle);
         }
