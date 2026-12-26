@@ -25,8 +25,7 @@ public partial class MainWindow
 
         try
         {
-            PincelRetratoBarra.ImageSource = new BitmapImage(
-                new Uri("pack://application:,,,/Recursos/alfredo.png", UriKind.Absolute));
+            PincelRetratoBarra.ImageSource = RetratoEm(22);
         }
         catch { /* sem a arte, o quadradinho fica vazio */ }
 
@@ -102,6 +101,7 @@ public partial class MainWindow
             if (a == "--tema=escuro") App.AplicarTema(Tema.Escuro, salvar: false);
             if (a == "--tutorial") Dispatcher.BeginInvoke(AbrirTutorial, DispatcherPriority.ApplicationIdle);
             if (a == "--apoio") Dispatcher.BeginInvoke(AbrirApoio, DispatcherPriority.ApplicationIdle);
+            if (a.StartsWith("--altura=") && int.TryParse(a[9..], out var alt)) Height = alt;
             if (a.StartsWith("--tutorial=") && int.TryParse(a[11..], out var ps))
                 Dispatcher.BeginInvoke(() => { AbrirTutorial(); _passo = Math.Clamp(ps, 0, _passos.Length - 1); MostrarPasso(); }, DispatcherPriority.ApplicationIdle);
         }

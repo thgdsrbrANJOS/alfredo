@@ -962,6 +962,8 @@
                              acessibilidade, e leitor de tela (e automacao)
                              nao enxergava nada dentro das paginas. -->
                         <TabPanel IsItemsHost="True" Visibility="Collapsed" />
+                        <!-- A troca de página é animada pelo código
+                             (MainWindow.Transicoes.cs). -->
                         <ContentPresenter x:Name="PART_SelectedContentHost"
                                           ContentSource="SelectedContent" />
                     </Grid>

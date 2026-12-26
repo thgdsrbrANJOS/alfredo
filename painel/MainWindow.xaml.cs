@@ -117,7 +117,8 @@ public partial class MainWindow : Window
         TxtRodape.Text = T("Painel do Alfredo {0}  •  o mordomo da casa desde 2020", ObterVersao());
 
         CarregarRetrato();
-        if (App.ModoFoto is null) MontarBandeja();
+        SizeChanged += (_, _) => AjustarRetratoAAltura();
+        if (App.ModoFoto is null && App.TesteAbertura is null) MontarBandeja();
 
         _bot.Registrou += AnotarNoLog;
         _bot.MudouEstado += _ => Dispatcher.BeginInvoke(AtualizarBotaoLigar);
@@ -146,8 +147,11 @@ public partial class MainWindow : Window
             // O código também troca de página sozinho — ao enfileirar pelo
             // navegador, por exemplo. A lateral tem de acompanhar.
             MarcarItemDaLateral();
+            AnimarTrocaDePagina();
 
-            if (Abas.SelectedIndex == 2) await GarantirNavegadorAsync();
+            // No pré-carregamento quem abre o navegador é o próprio
+            // pré-carregamento, que espera por ele com prazo.
+            if (Abas.SelectedIndex == 2 && !SemTransicao) await GarantirNavegadorAsync();
         };
 
         _relogio.Tick += async (_, _) => await AtualizarAsync();
@@ -162,7 +166,7 @@ public partial class MainWindow : Window
             // barra de título reabre quando quiser.
             if (!Cofre.TemToken && !ProcessoBot.TutorialVisto) AbrirTutorial();
 
-            if (App.ModoFoto is not null) return;
+            if (App.ModoFoto is not null || App.TesteAbertura is not null) return;
 
             // --religar: o painel reabriu sozinho (troca de idioma) e o bot
             // estava ligado antes — volta ligado, agora no idioma novo.
@@ -452,7 +456,7 @@ public partial class MainWindow : Window
         AtualizarTituloDaPagina();
     }
 
-    private static string ObterVersao() =>
+    internal static string ObterVersao() =>
         typeof(MainWindow).Assembly.GetName().Version is { } v ? $"v{v.Major}.{v.Minor}.{v.Build}" : "";
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -588,12 +592,44 @@ public partial class MainWindow : Window
 
     // ===================================================== retrato / ícone
 
+/// <summary>
+    /// O retrato já reduzido para <paramref name="lado"/> px (o dobro, para
+    /// telas com escala de 200%). Quem reduz é o decodificador do Windows,
+    /// com filtro de qualidade; deixar o WPF encolher 768 px para 22 ou 48
+    /// na hora pega pixels soltos e o rosto fica serrilhado.
+    /// </summary>
+    private static BitmapImage RetratoEm(int lado)
+    {
+        var imagem = new BitmapImage();
+        imagem.BeginInit();
+        imagem.UriSource = new Uri("pack://application:,,,/Recursos/alfredo.png", UriKind.Absolute);
+        imagem.DecodePixelWidth = lado * 2;
+        imagem.CacheOption = BitmapCacheOption.OnLoad;
+        imagem.EndInit();
+        imagem.Freeze();
+        return imagem;
+    }
+
+    /// <summary>
+    /// O retrato da lateral cresce e encolhe com a altura da janela: grande
+    /// quando sobra espaço, menor (e sem a frase de baixo) numa janela baixa,
+    /// para o menu nunca ficar escondido atrás dos botões do rodapé.
+    /// </summary>
+    private void AjustarRetratoAAltura()
+    {
+        var altura = ActualHeight;
+        var lado = altura >= 780 ? 112 : altura >= 700 ? 84 : 64;
+
+        MolduraRetrato.Width = MolduraRetrato.Height = lado;
+        MolduraRetrato.CornerRadius = new CornerRadius(lado * 0.23);
+        TxtSubtitulo.Visibility = altura >= 700 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     private void CarregarRetrato()
     {
         try
         {
-            var uri = new Uri("pack://application:,,,/Recursos/alfredo.png", UriKind.Absolute);
-            PincelRetrato.ImageSource = new BitmapImage(uri);
+            PincelRetrato.ImageSource = RetratoEm(112);
         }
         catch
         {

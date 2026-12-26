@@ -168,19 +168,29 @@ public partial class JanelaInstalador : Window
 
     private void CarregarRetrato()
     {
-        foreach (var nome in new[] { "alfredo.png", "alfredo.ico" })
+        // Reduzido pelo decodificador do Windows, com filtro de qualidade
+        // (o dobro do tamanho, para telas a 200%): deixar o WPF encolher
+        // 768 px para 48 na hora deixa o rosto serrilhado.
+        try
         {
-            try
-            {
-                var fonte = new BitmapImage(
-                    new Uri($"pack://application:,,,/Recursos/{nome}", UriKind.Absolute));
-
-                PincelRetrato.ImageSource = fonte;
-                Icon = fonte;
-                return;
-            }
-            catch { /* tenta o próximo */ }
+            var retrato = new BitmapImage();
+            retrato.BeginInit();
+            retrato.UriSource = new Uri("pack://application:,,,/Recursos/alfredo.png", UriKind.Absolute);
+            retrato.DecodePixelWidth = 96;
+            retrato.CacheOption = BitmapCacheOption.OnLoad;
+            retrato.EndInit();
+            retrato.Freeze();
+            PincelRetrato.ImageSource = retrato;
         }
+        catch { /* sem a arte, o quadrado fica vazio */ }
+
+        // O ícone da janela vem do .ico, que já tem cada tamanho desenhado.
+        try
+        {
+            Icon = BitmapFrame.Create(
+                new Uri("pack://application:,,,/Recursos/alfredo.ico", UriKind.Absolute));
+        }
+        catch { }
     }
 
     private void BtnTema_Click(object sender, RoutedEventArgs e) =>

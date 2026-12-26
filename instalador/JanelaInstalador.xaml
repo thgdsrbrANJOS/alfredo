@@ -75,6 +75,7 @@
             </Grid.ColumnDefinitions>
 
             <Border Grid.Column="0" Width="48" Height="48" CornerRadius="12"
+                    RenderOptions.BitmapScalingMode="HighQuality"
                     BorderBrush="{DynamicResource PincelBordaForte}" BorderThickness="1">
                 <Border.Background>
                     <ImageBrush x:Name="PincelRetrato" Stretch="UniformToFill" AlignmentY="Top" />
