@@ -4,7 +4,7 @@
 
 # Alfredo
 
-**The house butler: a music bot for your Discord server,<br>with a Windows panel that starts, controls and updates it all.**
+**The house butler: a Discord music bot that runs on your own PC,<br>free, ad-free and unlimited, with a Windows panel that starts, controls and updates it all.**
 
 [![Version](https://img.shields.io/github/v/release/thgdsrbrANJOS/alfredo-releases?label=version&color=4a8cff)](https://github.com/thgdsrbrANJOS/alfredo-releases/releases/latest)
 [![MIT License](https://img.shields.io/badge/license-MIT-3fb950)](LICENSE)
@@ -30,6 +30,20 @@
 </div>
 
 ---
+
+## A bot that runs on your PC
+
+Alfredo isn't a third-party hosted bot you invite to your server: **it runs on your machine**, with your own Discord bot. That changes everything:
+
+| Advantage | How it works |
+| --- | --- |
+| 💸 **Truly free** | No premium plan, no subscription, no locked features. Everything here works from day one. |
+| 🎶 **Many platforms** | YouTube, YouTube Music, Spotify and SoundCloud in the same bot, in the same queue. |
+| ⏯️ **No interruptions** | No ads between songs, no "vote to keep playing", no session time limit. |
+| ♾️ **Unlimited** | Play as much as you want, for as long as you want: the only limit is your PC being on. |
+| 🪟 **Discord closed? Doesn't matter** | The bot talks to Discord directly. The Discord app doesn't need to be open on the host PC, and everyone can request songs from their phone, their PC or the panel. |
+
+> **All it takes is the host PC being on and online.** Turn on "Open the panel with Windows, minimized" and "Start Alfredo when the panel opens" in Settings, and he goes on duty by himself as soon as the computer boots.
 
 ## Why Alfredo
 

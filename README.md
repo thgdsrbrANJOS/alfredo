@@ -4,7 +4,7 @@
 
 # Alfredo
 
-**O mordomo da casa: um bot de música para o seu servidor do Discord,<br>com um painel para Windows que liga, comanda e atualiza tudo.**
+**O mordomo da casa: um bot de música para o seu servidor do Discord que roda no seu próprio PC,<br>de graça, sem anúncios e sem limites, com um painel para Windows que liga, comanda e atualiza tudo.**
 
 [![Versão](https://img.shields.io/github/v/release/thgdsrbrANJOS/alfredo-releases?label=vers%C3%A3o&color=4a8cff)](https://github.com/thgdsrbrANJOS/alfredo-releases/releases/latest)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-3fb950)](LICENSE)
@@ -30,6 +30,20 @@
 </div>
 
 ---
+
+## Um bot que roda no seu PC
+
+O Alfredo não é um bot hospedado por terceiros que você convida para o servidor: **ele roda na sua máquina**, com o seu próprio bot do Discord. Isso muda tudo:
+
+| Vantagem | Como funciona |
+| --- | --- |
+| 💸 **De graça, de verdade** | Sem plano premium, sem assinatura, sem recurso trancado. Tudo o que está aqui funciona desde o primeiro dia. |
+| 🎶 **Várias plataformas** | YouTube, YouTube Music, Spotify e SoundCloud no mesmo bot, na mesma fila. |
+| ⏯️ **Sem interrupções** | Sem anúncio entre as músicas, sem "vote para continuar", sem limite de tempo por sessão. |
+| ♾️ **Ilimitado** | Toque o quanto quiser, pelo tempo que quiser: o único limite é o seu PC estar ligado. |
+| 🪟 **Discord fechado? Tanto faz** | O bot fala direto com o Discord. Não é preciso deixar o Discord aberto no PC que hospeda, e o pessoal pede música pelo celular, pelo PC ou pelo painel. |
+
+> **Basta o PC do host estar ligado e com internet.** Ligando em Ajustes "Abrir o painel junto com o Windows, minimizado" e "Ligar o Alfredo ao abrir o painel", ele entra em serviço sozinho assim que o computador liga.
 
 ## Por que o Alfredo
 
