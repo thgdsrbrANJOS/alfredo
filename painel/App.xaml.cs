@@ -211,26 +211,28 @@ public partial class App : Application
         await abertura.SumirAsync();
     }
 
-    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    // Os textos ficam como ponteiros crus: são do Windows. Declarados como
+    // string, o .NET tentava liberá-los na volta e corrompia a memória — o
+    // painel 2.3.2 morria ao abrir por causa disso.
+    [StructLayout(LayoutKind.Sequential)]
     private struct InfoDeInicio
     {
         public int cb;
-        public string? lpReserved, lpDesktop, lpTitle;
+        public IntPtr lpReserved, lpDesktop, lpTitle;
         public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
         public short wShowWindow, cbReserved2;
         public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
     }
 
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
-    private static extern void GetStartupInfo(ref InfoDeInicio info);
+    [DllImport("kernel32.dll", EntryPoint = "GetStartupInfoW")]
+    private static extern void GetStartupInfo(out InfoDeInicio info);
 
     /// <summary>O atalho que abriu o painel pediu janela minimizada?</summary>
     private static bool AbertoMinimizado()
     {
         try
         {
-            var info = new InfoDeInicio { cb = Marshal.SizeOf<InfoDeInicio>() };
-            GetStartupInfo(ref info);
+            GetStartupInfo(out var info);
 
             const int USA_SHOWWINDOW = 0x1;
             // SW_SHOWMINIMIZED, SW_MINIMIZE, SW_SHOWMINNOACTIVE
@@ -287,6 +289,7 @@ public partial class App : Application
     {
         var log = new System.Text.StringBuilder();
         var relogio = Stopwatch.StartNew();
+        log.AppendLine($"aberto minimizado: {AbertoMinimizado()}");
 
         var abertura = new TelaAbertura
         {
